@@ -1,0 +1,30 @@
+.music .gallery { position:absolute;inset:0;display:flex;flex-flow:column;opacity:0;visibility:hidden;z-index:3;pointer-events:none }
+.music .gallery:not([inert]) :is(button,.gAnchor){pointer-events:auto}
+.music .galleryTop,.music .gCaption{display:flex;align-items:center}
+.music .galleryTop{gap:9px;padding:0 5px}
+.music .galleryTop .exit{margin-left:auto;width:39px;height:39px;background:var(--glass)}
+.music .number{color:var(--muted);font:12px var(--mono)}
+.music .gAnchor{flex:1;touch-action:pan-y}
+.music .gCaption{justify-content:center;gap:25px;height:75px}
+.music .gCaption .ainfo{min-width:min(170px,43cqw);max-width:55%;overflow:hidden}
+.music .gCaption .ainfo strong,.music .gCaption .ainfo small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .gCaption .ainfo strong{font:660 23px/1.4 "PingFang SC",sans-serif;letter-spacing:.04em}
+.music .gCaption .ainfo small{font-size:13px;color:var(--ink);opacity:.88}
+.music .gCaption .turn{background:var(--glass);width:40px;height:40px}
+.music .caption .ainfo:only-child{grid-column:1/-1}
+.music .albumLayer{column-gap:var(--gap)}
+.music .albumLayer .plate{visibility:hidden}
+.music .stageLight{position:absolute;pointer-events:none;width:85%;aspect-ratio:1;top:0;left:0;opacity:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--albumInk) 39%,var(--paper)),transparent 85%);mask-image:radial-gradient(closest-side,#000 51%,transparent 96%)}
+.music .stageLight i{position:absolute;border-radius:50%;inset:13%;border:1px solid color-mix(in srgb,var(--paper) 61%,transparent);transform:rotateX(57deg) rotateY(-17deg)}
+.music .stageLight i+i{inset:9%;opacity:.52}
+.music .stageLight i:last-child{inset:6%;opacity:.7}
+.music .inFlight :is(.plate,.gAnchor,.vinyl,.verseBtn),.music .albumLayer[inert] .plate{pointer-events:none}
+.music .inFlight .plate .jacket{scale:1;transform:none}
+.music .inFlight .plate .cue{opacity:0;pointer-events:none}
+.music .inFlight .plate .disc{translate:0}
+@container(max-width:699px){
+ .music .gCaption{gap:6px;height:100px}
+ .music .galleryTop{padding-top:8px}
+ .music .stageLight{width:135%}
+ .music .plate.lead:hover .disc{translate:2% 0}
+}
