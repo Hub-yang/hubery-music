@@ -13,7 +13,6 @@
   letter-spacing: .005em;
   user-select: none;
   --hair: color-mix(in srgb,var(--ink) 11%,transparent);
-  --key: var(--accent);
   --soft: color-mix(in srgb,var(--ink) 5%,transparent);
   --ease: cubic-bezier(.21,.73,.18,1);
   --shade: 0 14px 36px -23px color-mix(in srgb,var(--ray) 52%,transparent);
@@ -64,15 +63,14 @@
 .music .room {
   display: flex;
   flex-direction: column;
-  padding: 0 var(--edge) 22px;
+  padding: env(safe-area-inset-top) var(--edge) max(24px,env(safe-area-inset-bottom));
+  height: max(630px,100dvh);
   position: relative;
   overflow: clip;
   isolation: isolate;
   background: var(--base);
-  height: 684px;
   --gap: clamp(16px,2.12cqw,32px);
   --edge: clamp(23px,4.1cqw,72px);
-  padding-bottom: 24px;
   transition: background-color var(--paint-time,.23s);
 }
 /* 文字在显示处过渡，避免每一帧把插值颜色传给整棵场景树。 */
@@ -80,7 +78,7 @@
 .music .query, .music .query input, .music .plainWords, .music .filter {
   transition: color var(--paint-time,.23s);
 }
-.music .air, .music .airAlt, .music .aurora { position: absolute; inset: 0; pointer-events: none; z-index: -3; }
+.music .air, .music .airAlt { position: absolute; inset: 0; pointer-events: none; z-index: -3; }
 .music .air {
   background: var(--mist);
   mask-image: radial-gradient(ellipse 85% 114% at 86% 18%,black,transparent),radial-gradient(ellipse 42% 65% at 0 87%,black,transparent);
@@ -92,12 +90,6 @@
   background: var(--ray);
   opacity: .31;
   transition: background-color var(--paint-time,.23s);
-}
-.music .aurora {
-  mask-image: radial-gradient(ellipse 70% 80% at 48% 38%,black,transparent);
-  opacity: 0;
-  transition: opacity .9s,background-color var(--paint-time,.23s);
-  background: color-mix(in srgb,var(--albumInk) 30%,var(--paper));
 }
 .music header, .music .tools, .music .mark, .music .sides, .music .libHead, .music .libTools, .music .caption, .music .city, .music .details, .music .transport, .music .meter, .music .current, .music .footTools, .music .row { display: flex; align-items: center; }
 .music header { height: 76px; flex: none; justify-content: space-between; position: relative; z-index: 1; }
@@ -178,9 +170,9 @@
   color: white;
   box-shadow: inset 0 1px 1px #fff5,0 15px 28px -22px color-mix(in srgb,var(--albumInk) 53%,transparent);
 }
-.music .sides { justify-content: space-between; padding-left: 4px; padding-inline: 4px 0; gap: 7px; }
+.music .sides { justify-content: space-between; padding-inline: 4px 0; gap: 7px; }
 .music h3 { font-size: 16px; }
-.music .blow { background: var(--soft); width: 33px; height: 33px; }
+.music .blow { width: 33px; height: 33px; }
 /* 收起时只让放大键立即接回焦点，透明的翻页键仍随卡片隐藏。 */
 .music .shelf:not([inert]) .blow { visibility: visible; }
 .music .blow:hover svg { scale: 1.18; }
@@ -249,15 +241,12 @@
   inset: 0;
   border-radius: inherit;
   z-index: 1;
-  box-shadow: inset 0 1px 1px #fff8,inset 0 0 0 1px #fff3,0 23px 30px -7px #090e2050,0 4px 10px #0b10333d;
 }
 .music .jacket .pic:after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg,#0001,#fff3 1%,#1111 3%,transparent 6%);
-  box-shadow: inset 0 0 0 1.25px #fff4;
 }
 .music .plate .jacket { width: 100%; height: 100%; touch-action: pan-y; }
 .music .plate .cue {
@@ -284,7 +273,6 @@
   transform: perspective(860px) rotateY(calc(var(--a,0)*7deg)) rotateX(calc(var(--b,0)*-5deg));
 }
 .music .plate .jacket:active { scale: .975; }
-.music .number { color: var(--muted); font: 12px var(--mono); }
 .music .plate:not(.lead) .jacket:after {
   content: "";
   position: absolute;
@@ -298,14 +286,11 @@
   position: absolute;
   inset: 2%;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle closest-side,transparent 0 2px,#fff2 2.5px 3px,#0002 3.5px),conic-gradient(#1c1c22,#383544,#171820,#686673,#1f1d2a,#343243,#1b1b22);
-  box-shadow: none;
 }
 .music .library {
   display: flex;
   flex-flow: column;
   padding: 14px clamp(10px,1.48cqw,21px) 11px;
-  background: color-mix(in srgb,var(--panel) 92%,var(--strong));
   background-color: color-mix(in srgb,var(--panel) 91%,var(--paper));
 }
 .music .libHead { gap: 8px; margin-bottom: 11px; }
@@ -358,9 +343,6 @@
   transition: scale .45s var(--ease),opacity .45s;
 }
 .music .locate:hover:before { scale: 1.35; opacity: .43; }
-.music .locate:hover svg { rotate: 90deg; }
-.music .artistKey:hover svg { transform: translateY(-2px) scale(1.05); }
-.music .filter:empty { display: none; }
 .music .filter {
   display: flex;
   align-items: center;
@@ -464,14 +446,12 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 24px clamp(16px,2.1cqw,31px) 14px;
+  padding: 30px clamp(16px,2.1cqw,31px) 14px;
   overflow: clip;
-  padding-top: 30px;
   isolation: isolate;
 }
 .music .albumArt {
   position: relative;
-  width: min(72%,198px);
   aspect-ratio: 1;
   flex: none;
   isolation: isolate;
@@ -500,14 +480,13 @@
 }
 .music .verseBtn:hover .lit { color: var(--accent); }
 .music .emptyLyric {
-  display: none;
+  display: flex;
   align-items: center;
   flex-direction: column;
   gap: 10px;
   font-size: 14px;
   color: var(--muted);
 }
-.music.noWords .emptyLyric { display: flex; }
 .music footer.pane {
   display: grid;
   grid-template-columns: minmax(0,1fr) 44% minmax(0,1fr);
@@ -529,7 +508,6 @@
 .music .centerControls { width: 100%; min-width: 0; }
 .music .transport { justify-content: center; gap: clamp(8px,1.7cqw,26px); }
 .music .mode, .music .qkey { color: var(--muted); }
-.music .mode.chosen, .music .qkey.chosen, .music .textKey.chosen { color: var(--accent); background: var(--wash); }
 .music .mainkey, .music .mainkey:hover {
   width: 46px;
   height: 46px;
@@ -604,7 +582,9 @@
   font-size: 13px;
   border-radius: 16px;
   padding: 7px 14px;
-  z-index: 10;
+  z-index: 9;
+  max-width: 90%;
+  width: max-content;
   transition: opacity .3s,translate .48s var(--ease);
 }
 .music .toast.show { opacity: 1; translate: -50% 0; }
@@ -776,19 +756,11 @@
   transition: opacity .25s ease .1s,translate .38s var(--ease) .07s;
 }
 .music .temp {
-  font: 350 clamp(40px,4.95cqw,60px)/1.05 "Helvetica Neue",sans-serif;
-  letter-spacing: -.06em;
+  font: 400 clamp(28px,3.2cqw,46px)/1.15 "PingFang SC",sans-serif;
+  letter-spacing: .04em;
   margin-left: -2px;
 }
-.music .temp sup {
-  font-size: .61em;
-  vertical-align: top;
-  position: relative;
-  top: .08em;
-  line-height: 1;
-  letter-spacing: 0;
-}
-.music .season { font-size: 14px; font-weight: 530; margin-top: 4px; letter-spacing: .14em; }
+.music .season { font-size: 12px; font-weight: 530; margin-top: 4px; letter-spacing: .14em; }
 .music .stamp { font-size: 12px; font-weight: 450; }
 .music .haze, .music .groove, .music .shelf:before, .music .shelf:after { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
 .music .haze {
@@ -828,12 +800,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  translate: 0 4px;
-  background: linear-gradient(90deg,#2c2740,#b2acc1 4%,#39394e 20%,#1a1b32 72%,#65647e);
   border-radius: inherit;
 }
-.music .jacket .disc { border: 2px solid #11121a; transform: translate(0,0); isolation: isolate; }
-.music .jacket .disc .pic { inset: 31%; border-radius: 50%; box-shadow: 0 0 0 3px #0a0b0f; }
+.music .jacket .disc { transform: translate(0,0); isolation: isolate; }
+.music .jacket .disc .pic { border-radius: 50%; }
 .music .jacket .disc .pic:after { display: none; }
 .music .nowCard:before {
   position: absolute;
@@ -851,8 +821,8 @@
   width: 300px;
   height: 300px;
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
   pointer-events: none;
   z-index: 4;
 
@@ -860,22 +830,23 @@
 }
 .music .halo, .music .orbital, .music .vinyl, .music .spin, .music .grooves, .music .pin, .music .vinyl:before { position: absolute; border-radius: 50%; inset: 0; }
 .music .halo {
-  inset: -25%;
-  opacity: .65;
-  background: var(--tone);
+  inset: -31%;
+  opacity: .48;
+  background-color: color-mix(in srgb,var(--foil) 30%,transparent);
   transition: background-color var(--paint-time,.23s);
-  mask-image: radial-gradient(closest-side,#000 45%,transparent 97%);
+  mask-image: radial-gradient(closest-side,#0003 48%,#000 65%,transparent 90%);
 }
 .music .orbital {
   inset: -6%;
-  border: 1.3px solid color-mix(in srgb,var(--accent) 57%,transparent);
+  border: 1.5px solid color-mix(in srgb,var(--accent) 34%,transparent);
   animation: hr-orbit 34s linear infinite;
   transition: scale .6s var(--ease),border-color var(--paint-time,.23s);
 }
 .music .orbital.second {
   inset: -10.3%;
+  border-width: 1px;
   border-style: dashed;
-  opacity: .59;
+  opacity: .65;
   animation-duration: 92s;
   animation-direction: reverse;
 }
@@ -893,10 +864,10 @@
 .music .orbital.second:after { top: 50%; left: -4px; }
 .music .vinyl {
   background: #0c0b11;
-  border: 1.5px solid #757183;
+  border: 1.5px solid #555760;
   box-shadow: none;
   pointer-events: auto;
-  transition: transform .74s var(--ease);
+  transition: transform .66s var(--ease);
 }
 .music .vinyl:hover {
   transform: perspective(1080px) rotateX(calc(-4deg * var(--b,0))) rotateY(calc(4deg * var(--a,0)));
@@ -905,7 +876,7 @@
 .music.playing .spin { animation-play-state: running; }
 .music .grooves {
   inset: 1%;
-  background: repeating-radial-gradient(closest-side,#151620 0 1.45px,#30303b 1.5px 2px,#0d0d11 2.25px 3.35px);
+  background: repeating-radial-gradient(closest-side,#191a22 0 1.25px,#383943 1.6px 2.1px,#171820 2.2px 3.5px);
   box-shadow: inset 0 0 0 2px #2b2936;
 }
 .music .vinyl:before {
@@ -940,7 +911,6 @@
 .music .tonearm svg { width: 100%; transform-origin: 66% 16%; }
 .music .deck:has(.vinyl:hover) .orbital { scale: 1.06; }
 .music .deck:has(.vinyl:hover) .second { scale: 1.1; }
-.music .deck:has(.vinyl:hover) .halo { opacity: .86; }
 .music .row:after {
   content: "";
   position: absolute;
@@ -968,8 +938,9 @@
 .music .stream i {
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--done,0%);
-  transition: width .12s linear,background-color var(--paint-time,.23s),color var(--paint-time,.23s);
+  width: 100%;
+  transform-origin: left;
+  transition: background-color var(--paint-time),color var(--paint-time);
   background-color: color-mix(in srgb,var(--accent) 10%,transparent);
   color: color-mix(in srgb,var(--foil) 25%,transparent);
   background-image: linear-gradient(106deg,transparent,currentColor 85%);
@@ -1055,26 +1026,7 @@
   border-radius: 50%;
 }
 .music .plate.lead:hover .disc { translate: 5.5% 0; }
-.music .albumLayer .swipe {  }
 .music .albumLayer[inert] { pointer-events: none; }
-.music .vinyl, .music .vinyl:hover {
-  box-shadow: none;
-  filter: none;
-  border-color: #555760;
-  transition: transform .66s var(--ease);
-}
-.music .deck .halo, .music .deck:has(.vinyl:hover) .halo {
-  opacity: .48;
-  inset: -31%;
-  background-color: color-mix(in srgb,var(--foil) 30%,transparent);
-  mask-image: radial-gradient(closest-side,#0003 48%,#000 65%,transparent 90%);
-}
-.music .deck .tonearm, .music .deck:has(.vinyl:hover) .tonearm { filter: none; }
-.music .deck .orbital { border-width: 1.5px; border-color: color-mix(in srgb,var(--accent) 34%,transparent); }
-.music .deck .orbital.second { opacity: .65; border-style: dashed; border-width: 1px; }
-.music .vinyl .grooves {
-  background: repeating-radial-gradient(closest-side,#191a22 0 1.25px,#383943 1.6px 2.1px,#171820 2.2px 3.5px);
-}
 
 @container (max-width:985px) {
   .music .room { --gap: 17px; --edge: 3.4cqw; }
@@ -1097,14 +1049,13 @@
   .music .grid { grid-template-columns: minmax(0,23fr) minmax(0,46fr) minmax(0,31fr); }
   .music .shelf { padding-inline: 5px; }
   .music .sides { padding-left: 7px; gap: 4px; }
-  .music .weather { padding-inline: 11px; padding: 13px 10px; }
+  .music .weather { padding: 13px 10px; }
   .music .library { padding-inline: 8px; }
   .music .tabs button { font-size: 12px; padding: 0 .66cqw; }
   .music .libTools .ic { width: 30px; }
   .music .count { font-size: 11px; }
   .music .libHead { gap: 5px; }
   .music .nowCard { padding: 34px 11px 16px; }
-  .music .albumArt { width: 84%; }
   .music .details { margin-top: 24px; }
   .music .details strong { font-size: 17px; }
   .music .current .thumb { width: 45px; }
@@ -1114,18 +1065,16 @@
   .music .footFav { display: inline-flex; width: 28px; }
   .music .room { --edge: 2.7cqw; --gap: 15px; }
   .music .sides h3 { font-size: 14px; }
-  .music .sides .edition { font-size: 9px; }
   .music .details small { font-size: 12px; }
   .music .nowCard .albumArt { width: 76%; }
   .music .emblem { width: 48%; }
   .music .stamp { font-size: 11px; }
-  .music .season { font-size: 13px; }
   .music .current { gap: 6px; }
   .music .nowCard .details small { font-size: 11.75px; }
 }
 
 @container (max-width:699px) {
-  .music .room { height: 724px; --edge: clamp(12px,3.65cqw,24px); --gap: 13px; padding-bottom: 12px; }
+  .music .room { height: max(595px,100dvh); --edge: clamp(12px,3.65cqw,24px); --gap: 13px; padding-bottom: max(12px,env(safe-area-inset-bottom)); }
   .music header { height: 61px; }
   .music .tools { gap: 7px; }
   .music .tools button { width: 38px; padding: 0; }
@@ -1143,13 +1092,13 @@
   .music .caption .ainfo { gap: 1px; }
   .music .caption .ainfo strong { font-size: 12px; }
   .music .caption .turn { width: 31px; }
-  .music .season { font-size: 13px; }
   .music .stamp { font-size: 11px; }
   .music .weather { padding: 13px 11px; }
-  .music .temp { font-size: 37px; }
-  .music .libHead { gap: 6px; margin-bottom: 7px; }
+  .music .temp { font-size: 26px; }
+  .music .season { font-size: 11px; }
+  .music .libHead { margin-bottom: 7px; }
   .music .libTools .ic { width: 36px; height: 39px; }
-  .music .tabs button { padding: 0 2.1cqw; padding-inline: 1.76cqw; }
+  .music .tabs button { padding: 0 1.76cqw; }
   .music .row { gap: 10px; padding: 0 5px; }
   .music .row .entry { width: 42px; height: 42px; }
   .music footer.pane {
@@ -1173,32 +1122,26 @@
   .music .mainkey { width: 44px; height: 44px; }
   .music .toast { bottom: 179px; }
   .music .sides h3 { font-size: 14px; }
-  .music .sides .edition { font-size: 9px; }
   .music .emblem { width: 47%; top: 7%; right: 1%; }
   .music .city { font-size: 12px; }
   .music .deck { visibility: hidden; }
   .music .row .love { width: 40px; height: 42px; }
-  .music .plate.lead:hover .disc { translate: 2% 0; }
 }
 
 @container (max-width:369px) {
   .music .mark strong { font-size: 18px; }
-  .music .tabs button { padding: 0 5px; font-size: 12px; padding-inline: 5px; }
+  .music .tabs button { padding: 0 5px; font-size: 12px; }
   .music .libTools .ic { width: 30px; }
   .music .libHead { gap: 4px; }
   .music .count { font-size: 11px; }
   .music .caption { grid-template-columns: 28px 1fr 28px; }
   .music .caption .turn { width: 28px; }
-  .music .caption .ainfo strong { font-size: 12px; }
-  .music .caption .ainfo small { font-size: 11px; }
   .music .caption .ainfo { white-space: nowrap; }
   .music .weather { padding-inline: 9px; }
-  .music .temp { font-size: 32px; }
   .music .footTools .sound { width: 28px; }
   .music .volume { width: 33px; margin-right: 5px; }
   .music .current { gap: 6px; }
   .music .current .nowText strong { font-size: 13px; }
-  .music .footTools { gap: 0; }
   .music .footFav { width: 27px; }
   .music .footTools .textKey { width: 30px; }
   .music .room { --gap: 12px; }

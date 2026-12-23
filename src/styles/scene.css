@@ -1,37 +1,20 @@
 body { background: #e9f0f7; }
 .music { --round: 22px; --r:19px; --speed: .72s; }
 .music.dark { color-scheme:dark; --soft:#f7faff0e; --hair:#f5f6ff1f; }
-.music .room {
-  height: max(630px, 100dvh);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: max(24px,env(safe-area-inset-bottom));
-}
 .music button, .music input { cursor:pointer; }
 .music button:disabled,.music input:disabled { cursor:default; }
 .music .pic { background-image: var(--sprite); }
 .music .anchor { position:relative; touch-action:pan-y; z-index:2; }
 .music .caption { position:relative; z-index:3; }
 .music .shelf { z-index:2; }
-.music .deck { left:50%;top:50%; }
-.music .emptyLyric { display:flex; }
-.music .stream i {
- width:100%; transform-origin:left;
- transition:background-color var(--paint-time),color var(--paint-time);
-}
-.music .temp { font: 400 clamp(28px,3.2cqw,46px)/1.15 "PingFang SC",sans-serif;letter-spacing: .04em; }
-.music .season {font-size:12px;}
 .music .nowText,.music .ainfo,.music .covers .pic,.music .haze .pic { animation:arrive .42s var(--ease); }
 .music .row { cursor:default; }
-.music .toast { max-width:90%;width:max-content;z-index:9; }
 .music .albumArt { min-width:0; }
 .music .footTools small {font-size:11px;line-height:1.2;}
 @keyframes arrive {from {opacity:.25;translate:0 4px} to {opacity:1;translate:0 0}}
 
 @container(max-width:699px){
- .music .room {height:max(595px,100dvh);padding-bottom:max(12px,env(safe-area-inset-bottom));}
  .music .row {cursor:pointer}
- .music .temp {font-size:26px;}
- .music .season{font-size:11px;}
  .music .plate {border-radius:25px;}
  .music .footTools small{max-width:4em;}
 }
