@@ -206,6 +206,14 @@ export function createPlayer(audio: HTMLAudioElement, resolveTrack: ResolveTrack
     on('progress', controls.sampleBuffer)
     on('canplay', controls.sampleBuffer)
     on('seeked', controls.sampleBuffer)
+    on('play', () => {
+      // 系统媒体控件可以直接续播，沿用当前音源，避免再次调用 play()。
+      if (wantsPlay || audio.paused || audio.ended || audio.error)
+        return
+      wantsPlay = true
+      run.intent = 'play'
+      status('loading')
+    })
     on('playing', () => {
       if (!wantsPlay || audio.paused)
         return

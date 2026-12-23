@@ -35,6 +35,22 @@ test('搜索点播、切歌、队列定位与歌手二级返回独立于首页',
   await expect(page.locator('audio')).toHaveCount(1)
 })
 
+test('外部暂停再由媒体元素恢复，底栏同步并在播完后接下一首', async ({ page }) => {
+  await page.goto('/')
+  await byName(page, '播放 海岸线').click()
+  const audio = page.locator('audio')
+  await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
+  await audio.evaluate((a: HTMLAudioElement) => a.pause())
+  await expect(byName(page, '播放')).toBeVisible()
+  await audio.evaluate((a: HTMLAudioElement) => a.play())
+  await expect(byName(page, '暂停')).toBeVisible({ timeout: 2000 })
+  await audio.evaluate((a: HTMLAudioElement) => {
+    a.currentTime = a.duration - 0.5
+  })
+  await expect.poll(() => playing(page)).toBe('1.wav')
+  await expect(audio).toHaveJSProperty('paused', false)
+})
+
 test('拖动只更新预览，提交一次跳转，取消和换曲丢弃旧预览', async ({ page }) => {
   await page.goto('/')
   await byName(page, '播放 海岸线').click()

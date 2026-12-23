@@ -396,6 +396,27 @@ it.each(['playing', 'waiting', 'loading'])('外部暂停发生在 %s 时，仅�
   expect(media.currentTime).toBe(11.1)
 })
 
+it('外部暂停后从媒体控件恢复，保留原位并在结束时继续队列', async () => {
+  const { p, media, attempts } = setup()
+  p.start(queue)
+  await flush()
+  media.currentTime = 11
+  media.pause()
+  media.fire('pause')
+  media.fire('playing')
+  expect(p.state.value.status).toBe('paused')
+  media.paused = false
+  media.fire('play')
+  media.fire('playing')
+  expect(p.state.value.status).toBe('playing')
+  expect(media.currentTime).toBe(11)
+  expect(media.play).toHaveBeenCalledTimes(1)
+  media.ended = true
+  media.fire('ended')
+  await flush()
+  expect(attempts()).toEqual(['0', '1'])
+})
+
 it('续播请求尚未完成时被系统暂停，以媒体实际位置更新原进度', async () => {
   const { p, media, attempts } = setup()
   p.start(queue)
