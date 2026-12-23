@@ -2,7 +2,6 @@ import type { InjectionKey } from 'vue'
 import type { useCatalogStore } from '../stores/catalog'
 import { resolveTrack } from '../catalog/load'
 import { createPlayer } from '../player/controller'
-
 import { createStorage } from '../storage/repository'
 
 export function createRoom(catalog: ReturnType<typeof useCatalogStore>) {
@@ -10,11 +9,8 @@ export function createRoom(catalog: ReturnType<typeof useCatalogStore>) {
   const audio = new Audio()
   audio.hidden = true
   document.body.append(audio)
-  const player = createPlayer(audio, async (id) => {
+  const player = createPlayer(audio, (id) => {
     lookup?.abort()
-    const current = catalog.index.trackById.get(id)
-    if (current)
-      return current
     lookup = new AbortController()
     return resolveTrack(catalog.index, id, lookup.signal)
   })

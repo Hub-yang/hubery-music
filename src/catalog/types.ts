@@ -27,7 +27,5 @@ export interface CatalogIndex {
   readonly tracks: readonly Track[]
   readonly albums: readonly Album[]
   readonly trackById: ReadonlyMap<string, Track>
-  readonly albumById: ReadonlyMap<string, Album>
   readonly tracksByArtist: ReadonlyMap<string, readonly Track[]>
-  readonly tracksByAlbum: ReadonlyMap<string, readonly Track[]>
 }

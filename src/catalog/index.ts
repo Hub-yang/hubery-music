@@ -3,7 +3,7 @@ import { SnapshotConflict } from './api'
 
 export function buildIndex(tracks: readonly Track[]): CatalogIndex {
   const trackById = new Map<string, Track>()
-  const albumById = new Map<string, Album>()
+  const albums: Album[] = []
   const tracksByArtist = new Map<string, Track[]>()
   const tracksByAlbum = new Map<string, Track[]>()
   for (const track of tracks) {
@@ -23,15 +23,13 @@ export function buildIndex(tracks: readonly Track[]): CatalogIndex {
     items.push(track)
     if (!first) {
       tracksByAlbum.set(id, items)
-      albumById.set(id, { id, items, cover: track })
+      albums.push({ id, items, cover: track })
     }
   }
   return {
     tracks,
     trackById,
-    tracksByAlbum,
     tracksByArtist,
-    albumById,
-    albums: Array.from(albumById.values()),
+    albums,
   }
 }

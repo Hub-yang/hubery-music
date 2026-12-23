@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { buildIndex } from '../src/catalog'
 import { loadCatalog, resolveTrack } from '../src/catalog/load'
 import { useCatalogStore } from '../src/stores/catalog'
 
@@ -34,6 +35,37 @@ function page(n: number, total = 101) {
 }
 beforeEach(() => setActivePinia(createPinia()))
 afterEach(() => vi.unstubAllGlobals())
+it('专辑保留首次出现顺序与首曲封面，穿插散曲不改变分组', () => {
+  const first = song(0)
+  const other = {
+    ...song(2),
+    albumId: id(7),
+    album: '另一张',
+    albumOrder: 1,
+  }
+  const single = {
+    ...song(3),
+    albumId: null,
+    album: null,
+    albumOrder: null,
+    trackNumber: null,
+  }
+  const last = song(1)
+  const catalog = buildIndex([first, single, other, last])
+  expect(catalog.albums).toEqual([
+    {
+      id: first.albumId,
+      cover: first,
+      items: [first, last],
+    },
+    {
+      id: other.albumId,
+      cover: other,
+      items: [other],
+    },
+  ])
+  expect(catalog.trackById.get(single.id)).toBe(single)
+})
 it('101 首收齐才发布，详情仅在 ID 缺失时请求一次', async () => {
   const request = vi.fn().mockResolvedValueOnce(Response.json(page(1))).mockResolvedValueOnce(Response.json(page(2))).mockResolvedValueOnce(Response.json(song(200))).mockResolvedValueOnce(new Response('', { status: 404 }))
   vi.stubGlobal('fetch', request)

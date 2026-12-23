@@ -93,7 +93,6 @@ export const usePlayerStore = defineStore('player', () => {
     playing,
     active,
     select,
-    startList,
     playAlbum,
   }
 })
