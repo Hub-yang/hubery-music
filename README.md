@@ -56,3 +56,14 @@ pnpm test:e2e
 在 Node.js 24、Chrome 和生产构建就绪后，单独运行 `node tests/perf/search.ts` 复测首次搜索。脚本用隔离数据校准 115 毫秒阻塞，再从连续画面读取 12 次点击至遮罩首次可见的时间。加 `--full` 分别测 37、100、500、1000 首各 20 次。测试时避免并行构建或录屏。
 
 `node tests/perf/first-input.ts` 另测 100 次独立访问，逐行输出 JSON。加 `--full` 共测 280 次，覆盖四种曲库规模的直接点击、先移入再点击、键盘、减少动态、播放中和重访。默认使用无头 Chrome，`PW_HEADED=1` 打开独立窗口。程序会检查已知阻塞、页面可见性、焦点及结果挂载。正常退出仅说明采样完成。结合实际操作核对长帧、真实画面和播放连续性后再判定。
+
+## 静态发布
+
+[工作流](.github/workflows/deploy.yml)使用锁文件安装依赖并验证代码、浏览器交互、正式构建及本地 Nginx。仅向 main 推送时发布同次验证的静态包，dev、拉取请求和手动运行仅校验。首次部署需预先配置本站受限发布身份、生产环境和 HTTPS 站点。
+
+可用 Python 3.11 和本机 Nginx 在仓库根目录复验发布与回退逻辑。执行前先运行 `pnpm build`。
+
+```sh
+(cd dist && python3 -m zipfile -c ../music.zip index.html assets)
+python3 -B -m unittest discover -s deploy -v
+```
