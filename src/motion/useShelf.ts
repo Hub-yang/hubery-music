@@ -1,7 +1,7 @@
 import type { Ref } from 'vue'
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { useBrowseStore } from '../stores/browse'
-import { distance, nearby, rack } from './album'
+import { distance, nearby, rack, turnFraction } from './album'
 import { box, translate } from './geometry'
 import { useScene } from './scene'
 import { phase } from './timing'
@@ -61,16 +61,12 @@ export function useShelf({ small, big, layer, gallery, light, caption, close, op
     draw({ gallery: z, lyrics, delta, reduced }) {
       if (!layout || !layer.value || !count.value)
         return
-      if (!drag && pos !== target) {
-        pos = reduced || Math.abs(target - pos) < 0.0005
-          ? target
-          : target + (pos - target) * Math.exp(-delta / 92)
-      }
-      // 让偶数张专辑的换边位置随着翻页逐渐移动，远端封套先淡出再换边。
       if (!drag) {
-        side = pos === target
-          ? direction
-          : direction + (side - direction) * Math.exp(-delta / 92)
+        const step = reduced || Math.abs(target - pos) < 0.0005
+          ? 1
+          : turnFraction(delta, target - pos, direction - side, count.value)
+        pos += (target - pos) * step
+        side += (direction - side) * step
       }
       sliding.value = pos !== target
       center.value = Math.round(pos)

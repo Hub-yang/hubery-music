@@ -1,6 +1,19 @@
 import { translate } from './geometry'
 import { clamp, curve, mix, phase } from './timing'
 
+const bias = 0.32
+
+export function turnFraction(delta: number, steps: number, sideChange: number, count: number) {
+  const fraction = 1 - Math.exp(-delta / 92)
+  if (count !== 4 || !sideChange)
+    return fraction
+  // 四张反向翻页时，封套与换边界线相向移动。慢帧也要采到淡出区的中心。
+  const travel = Math.abs(steps + bias * sideChange)
+  return travel * fraction > 0.14
+    ? 0.14 / travel
+    : fraction
+}
+
 function wrap(i: number, count: number) {
   return ((i % count) + count) % count
 }
@@ -15,10 +28,10 @@ export function distance(offset: number, count: number, direction: number) {
   if (count <= 1)
     return 0
   const half = count / 2
-  const bias = count % 2
+  const shift = count % 2
     ? 0
-    : 0.32 * direction
-  return offset - Math.floor((offset + half - bias) / count) * count
+    : bias * direction
+  return offset - Math.floor((offset + half - shift) / count) * count
 }
 
 interface Anchor { x: number, y: number, h: number }
@@ -52,7 +65,7 @@ export function rack(small: Anchor, big: Anchor, width: number, shelf: number, m
     const pull = lead * mix(spill, wide ? 0.525 : 0.422, phase(z, 0.06, 0.89))
     const seam = count / 2 + (count % 2
       ? 0
-      : 0.32 * direction * Math.sign(d))
+      : bias * direction * Math.sign(d))
     const opacity = phase((wide
       ? 1 + fan
       : 1) + 0.86 - a, 0, 0.86) * (1 - phase(a, seam - 0.3, seam))
