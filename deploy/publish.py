@@ -19,7 +19,11 @@ SITE = Path("/www/wwwroot/hubery-music")
 WORK = Path("/www/.hubery-music-deploy")
 DOMAIN = "music.huberyyang.site"
 COMMIT = re.compile(r"[0-9a-f]{40}")
-ASSET = re.compile(r"assets/[a-zA-Z0-9_.-]+-[a-zA-Z0-9_-]{8,}\.(?:js|css|svg)")
+ASSET = re.compile(
+    r"assets/(?:[a-zA-Z0-9_.-]+-[a-zA-Z0-9_-]{8,}\.(?:js|css|svg)"
+    r"|pwa-manifest-[0-9a-f]{12}\.json"
+    r"|pwa-(?:apple-touch-icon|(?:icon|maskable)-(?:192|512)|startup-\d{3,4}x\d{3,4})-[0-9a-f]{12}\.png)"
+)
 MAX_PACKAGE = 8 * 1024 * 1024
 MAX_CONTENT = 32 * 1024 * 1024
 
@@ -35,7 +39,9 @@ class Entry(HTMLParser):
         if tag == "script" and attrs.get("type") == "module":
             self.module = True
             self.assets.add(attrs.get("src"))
-        if tag == "link" and attrs.get("rel") in ("stylesheet", "modulepreload", "icon"):
+        if tag == "link" and attrs.get("rel") in (
+            "stylesheet", "modulepreload", "icon", "manifest", "apple-touch-icon", "apple-touch-startup-image"
+        ):
             self.assets.add(attrs.get("href"))
 
 

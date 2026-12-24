@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.15.1",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-pwa.mjs",
     "lint": "eslint .",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
@@ -23,6 +23,7 @@
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "unocss": "^66.14.0",
     "unplugin-auto-import": "^21.1.0",

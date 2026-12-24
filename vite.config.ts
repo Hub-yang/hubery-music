@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import { defineConfig } from 'vitest/config'
+import { pwa } from './scripts/pwa.ts'
 import { sampleServer } from './tests/fixtures/server.ts'
 
 function restrictCatalog(server: ViteDevServer | PreviewServer) {
@@ -38,6 +39,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    pwa(),
     mode === 'fixture' && sampleServer,
     {
       name: 'catalog-readonly',

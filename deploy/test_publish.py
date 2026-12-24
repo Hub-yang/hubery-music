@@ -42,6 +42,20 @@ def packet(sha=A, data=None):
 
 
 class Publishing(unittest.TestCase):
+    def test_pwa_assets(self):
+        allowed = {
+            "assets/pwa-manifest-0123456789ab.json": b"{}",
+            "assets/pwa-maskable-512-0123456789ab.png": b"image",
+            "assets/pwa-startup-1206x2622-0123456789ab.png": b"image",
+        }
+        _, files = publish.receive(packet(data=bundle(extras=allowed)))
+        self.assertTrue(allowed.keys() <= files.keys())
+        for name in ("assets/pwa-manifest.json", "assets/pwa-icon-512.png",
+                     "assets/other-0123456789ab.png", "assets/pwa-icon-192-0123456789ab.json",
+                     "assets/pwa-manifest-0123456789ab.png", "assets/pwa-startup-500x600-bad.png"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                publish.receive(packet(data=bundle(extras={name: b"unexpected"})))
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

@@ -67,3 +67,9 @@ pnpm test:e2e
 (cd dist && python3 -m zipfile -c ../music.zip index.html assets)
 python3 -B -m unittest discover -s deploy -v
 ```
+
+## 2026-12-24 桌面安装与启动图
+
+浏览器使用 `src/mark.svg`，安装图标使用 `brand/` 的纸感贴纸原图。`pnpm build` 生成带内容指纹的清单和 20 组横竖屏 iOS 启动图，并执行 `scripts/check-pwa.mjs`。不注册 Service Worker，不新增网页启动层。
+
+本地 `pnpm lint` 和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。`pnpm typecheck`、`pnpm test`（67 项）和 `python3 -B -m unittest discover -s deploy`（9 项）通过。受限发布入口只增放指定文件名的指纹 PNG 和 JSON 清单，发布前需同步服务器脚本。iOS 主屏冷启动待真机验证。
